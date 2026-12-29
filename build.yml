@@ -1,0 +1,21 @@
+name: Build VST3 (Windows)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Unzip
+        run: Expand-Archive -Path DrumMidiExtractor_v1.zip -DestinationPath . -Force
+      - name: Configure
+        run: cmake -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: DrumMidiExtractor-VST3
+          path: build/*_artefacts/Release/VST3/
+          if-no-files-found: error
