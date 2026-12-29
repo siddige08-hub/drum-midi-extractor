@@ -13,6 +13,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Unzip
+        run: Expand-Archive -Path DrumMidiExtractor_v1.zip -DestinationPath . -Force
+
       - name: Configure
         run: cmake -B build -A x64
 
